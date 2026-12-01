@@ -35,6 +35,7 @@ public class TaskDialogViewModelTests
     private static TaskDialogViewModel CreateViewModel(TaskItem? existing = null)
         => new(new FakeProjectService(), _=> { }, existing);
 
+    // 测试用例：标题只有空格，保存按钮不可用
     [Fact(DisplayName = "标题为空时，不能保存")]
     public void Save_WhenTitleIsEmpty_IsDisabled()
     {
@@ -44,6 +45,7 @@ public class TaskDialogViewModelTests
         Assert.False(vm.SaveCommand.CanExecute(null));
     }
 
+    // 测试用例：标题是有效文字，保存按钮可以启用
     [Fact(DisplayName = "标题非空时，可以保存")]
     public void Save_WhenTitleHasValue_IsEnabled()
     {
@@ -53,6 +55,7 @@ public class TaskDialogViewModelTests
         Assert.True(vm.SaveCommand.CanExecute(null));
     }
 
+    // 测试用例：保存时标题自动去除首位空格
     [Fact(DisplayName = "保存时，标题会被去掉首位空格")]
     public void Save_TrimsTitle()
     {
@@ -64,6 +67,7 @@ public class TaskDialogViewModelTests
         Assert.Equal("写代码", vm.Result!.Title);
     }
 
+    // 测试用例：状态选为【已完成】，保存后自动填充完成时间
     [Fact(DisplayName = "状态为已完成时，保存后完成时间被填充")]
     public void Save_WhenStatusDone_SetsCompletedAt()
     {
@@ -76,6 +80,7 @@ public class TaskDialogViewModelTests
         Assert.NotNull(vm.Result!.CompletedAt);
     }
 
+    // 测试用例：状态改为【待办】，保存后情况完成时间
     [Fact(DisplayName = "状态为待办时，保存后完成时间为空")]
     public void Save_WhenStatusTodo_ClearsCompletedAt()
     {
